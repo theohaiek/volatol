@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Mapa de volatilidade ao vivo de cripto e forex, ponderado por volume em USD.">
+<title>VOLATOL — Crypto &amp; Forex Volatility Map</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23090910'/%3E%3Cpath d='M8 9l8 15 8-15' fill='none' stroke='%232de2b0' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="backdrop" aria-hidden="true">
+  <div class="backdrop-glow backdrop-glow--a"></div>
+  <div class="backdrop-glow backdrop-glow--b"></div>
+  <div class="backdrop-grain"></div>
+</div>
+
+<header class="topbar" id="topbar">
+  <div class="topbar-inner">
+
+    <div class="brand reveal" style="--reveal-delay:0ms">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" fill="none">
+          <defs>
+            <linearGradient id="bm" x1="4" y1="4" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#2de2b0"/><stop offset=".5" stop-color="#4f9dff"/><stop offset="1" stop-color="#a06bff"/>
+            </linearGradient>
+          </defs>
+          <path d="M9 11.5 20 30.5 31 11.5" stroke="url(#bm)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M15.5 9.5 20 17.2 24.5 9.5" stroke="url(#bm)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".45"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <span class="brand-name">VOLATOL</span>
+        <span class="brand-sub">CRYPTO &amp; FX VOLATILITY MAP</span>
+      </span>
+    </div>
+
+    <span class="topbar-rule" aria-hidden="true"></span>
+
+    <div class="field reveal" style="--reveal-delay:60ms">
+      <span class="field-label" id="lbl-market">MERCADO</span>
+      <div class="segmented" role="radiogroup" aria-labelledby="lbl-market" id="market-toggle">
+        <button type="button" class="seg is-active" role="radio" aria-checked="true" data-value="crypto">
+          <span class="seg-label">CRYPTO</span><span class="seg-dot" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="seg" role="radio" aria-checked="false" data-value="forex">
+          <span class="seg-label">FOREX</span><span class="seg-dot" aria-hidden="true"></span>
+        </button>
+        <span class="seg-thumb" aria-hidden="true"></span>
+      </div>
+    </div>
+
+    <div class="field reveal" style="--reveal-delay:110ms">
+      <span class="field-label" id="lbl-candle">TIMEFRAME (CÁLCULO)</span>
+      <div class="picker" data-picker="candle" data-labelledby="lbl-candle"></div>
+    </div>
+
+    <div class="field reveal" style="--reveal-delay:150ms">
+      <span class="field-label" id="lbl-window">TIMEFRAME (ANÁLISE)</span>
+      <div class="picker" data-picker="window" data-labelledby="lbl-window"></div>
+    </div>
+
+    <div class="field reveal" style="--reveal-delay:190ms">
+      <span class="field-label" id="lbl-metric">MÉTRICA</span>
+      <div class="picker picker--wide" data-picker="metric" data-labelledby="lbl-metric"></div>
+    </div>
+
+    <div class="field reveal" style="--reveal-delay:230ms">
+      <span class="field-label" id="lbl-quote">MOEDA</span>
+      <div class="picker" data-picker="quote" data-labelledby="lbl-quote"></div>
+    </div>
+
+    <div class="topbar-tail reveal" style="--reveal-delay:270ms">
+      <button type="button" class="icon-btn" id="settings-btn" aria-label="Abrir ajustes" aria-expanded="false" aria-controls="settings">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4Z" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6h.09A1.65 1.65 0 0 0 10.6 3.09V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+      </button>
+    </div>
+
+  </div>
+</header>
+
+<main class="stage" id="stage">
+  <div class="bubbles" id="bubbles" role="list" aria-label="Mapa de volatilidade"></div>
+
+  <div class="stage-overlay" id="overlay" hidden>
+    <div class="overlay-card">
+      <span class="spinner" aria-hidden="true"></span>
+      <p class="overlay-title" id="overlay-title">Carregando mercado…</p>
+      <p class="overlay-note" id="overlay-note">Buscando candles nas fontes públicas.</p>
+      <button type="button" class="btn btn--ghost" id="overlay-retry" hidden>Tentar de novo</button>
+    </div>
+  </div>
+</main>
+
+<section class="legend" id="legend" aria-label="Legenda">
+  <div class="legend-block">
+    <span class="legend-title">VOLATILIDADE</span>
+    <span class="legend-ramp" id="legend-ramp" aria-hidden="true"></span>
+    <span class="legend-scale"><i id="legend-min">—</i><i id="legend-max">—</i></span>
+  </div>
+  <div class="legend-block legend-block--size">
+    <span class="legend-title">TAMANHO</span>
+    <span class="legend-sizes" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="legend-hint" id="legend-size-hint">volatilidade × notional USD</span>
+  </div>
+</section>
+
+<footer class="statusbar" id="statusbar">
+  <span class="status-item">
+    <span class="pulse" id="pulse" data-state="idle" aria-hidden="true"></span>
+    <span id="status-state">conectando</span>
+  </span>
+  <span class="status-sep" aria-hidden="true"></span>
+  <span class="status-item"><span id="status-count">0</span>&nbsp;ativos</span>
+  <span class="status-sep" aria-hidden="true"></span>
+  <span class="status-item">notional&nbsp;<span id="status-notional">—</span></span>
+  <span class="status-sep" aria-hidden="true"></span>
+  <span class="status-item status-item--src" id="status-source">—</span>
+  <span class="status-spacer"></span>
+  <span class="status-item status-item--muted" id="status-basis"></span>
+  <span class="status-item status-item--age"><span id="status-age">—</span></span>
+</footer>
+
+<aside class="detail" id="detail" aria-hidden="true" aria-live="polite">
+  <button type="button" class="detail-close" id="detail-close" aria-label="Fechar detalhes">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+  </button>
+  <div class="detail-body" id="detail-body"></div>
+</aside>
+
+<div class="settings" id="settings" hidden>
+  <div class="settings-head">
+    <span class="settings-title">AJUSTES</span>
+    <button type="button" class="icon-btn icon-btn--sm" id="settings-close" aria-label="Fechar ajustes">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <div class="settings-body">
+    <label class="setting">
+      <span class="setting-label">Ativos no mapa <b id="limit-out">28</b></span>
+      <input type="range" id="opt-limit" min="8" max="60" step="1" value="28">
+    </label>
+    <label class="setting">
+      <span class="setting-label">Atualizar a cada <b id="refresh-out">30s</b></span>
+      <input type="range" id="opt-refresh" min="10" max="180" step="5" value="30">
+    </label>
+    <div class="setting setting--row">
+      <span class="setting-label">Tamanho da bolha</span>
+      <div class="segmented segmented--sm" role="radiogroup" aria-label="Base do tamanho da bolha" id="sizing-toggle">
+        <button type="button" class="seg is-active" role="radio" aria-checked="true" data-value="weighted">VOL × NOTIONAL</button>
+        <button type="button" class="seg" role="radio" aria-checked="false" data-value="volatility">SÓ VOLATILIDADE</button>
+        <span class="seg-thumb" aria-hidden="true"></span>
+      </div>
+    </div>
+    <label class="setting setting--check">
+      <input type="checkbox" id="opt-labels" checked>
+      <span class="check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="m3.5 8.4 3 3 6-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span class="setting-label">Rótulos nas bolhas pequenas</span>
+    </label>
+    <label class="setting setting--check">
+      <input type="checkbox" id="opt-motion" checked>
+      <span class="check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="m3.5 8.4 3 3 6-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span class="setting-label">Movimento contínuo das bolhas</span>
+    </label>
+    <p class="settings-note" id="settings-note"></p>
+  </div>
+</div>
+
+<div class="scrim" id="scrim" hidden></div>
+
+<script src="color.js"></script>
+<script src="packing.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
